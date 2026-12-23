@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/user_provider.dart';
+import 'user_detail_page.dart';
+import '../../post/views/post_page.dart';
 
 class UserPage extends ConsumerWidget {
   const UserPage({super.key});
@@ -11,7 +13,19 @@ class UserPage extends ConsumerWidget {
     final usersAsync = ref.watch(usersProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Users (API)')),
+      appBar: AppBar(
+        title: const Text('Users (API)'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.article),
+            tooltip: 'Posts',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const PostPage()),
+            ),
+          ),
+        ],
+      ),
       body: usersAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stackTrace) => Center(
@@ -38,6 +52,14 @@ class UserPage extends ConsumerWidget {
                 title: Text(user.name),
                 subtitle: Text('${user.email}\n${user.city} • ${user.phone}'),
                 isThreeLine: true,
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => UserDetailPage(userId: user.id),
+                    ),
+                  );
+                },
               );
             },
           ),

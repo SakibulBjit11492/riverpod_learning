@@ -20,6 +20,16 @@ class Post {
     );
   }
 
+  // শুধু যেটা বদলাবেন সেটা দিন
+  Post copyWith({int? id, int? userId, String? title, String? body}) {
+    return Post(
+      id: id ?? this.id,
+      userId: userId ?? this.userId,
+      title: title ?? this.title,
+      body: body ?? this.body,
+    );
+  }
+
   // server-এ পাঠানোর জন্য
   Map<String, dynamic> toJson() {
     return {

@@ -11,3 +11,8 @@ final userServiceProvider = Provider<UserService>((ref) {
 final usersProvider = FutureProvider<List<User>>((ref) async {
   return ref.watch(userServiceProvider).fetchUsers();
 });
+
+// family: id দিয়ে একজন user আনা
+final userProvider = FutureProvider.family<User, int>((ref, id) async {
+  return ref.watch(userServiceProvider).fetchUser(id);
+});
